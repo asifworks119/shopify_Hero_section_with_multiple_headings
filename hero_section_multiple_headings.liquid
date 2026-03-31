@@ -1,0 +1,431 @@
+
+<section class="cthmhe-section">
+  <div class="cthmhe-container">
+    <div class="cthmhe-wrapper">
+      <div class="cthmhe-content">
+        <div class="cthmhe-heading-container">
+          {% if section.settings.heading_1 != blank %}
+            <h1 class="cthmhe-heading cthmhe-active" data-index="0">{{ section.settings.heading_1 }}</h1>
+          {% endif %}
+          {% if section.settings.heading_2 != blank %}
+            <h1 class="cthmhe-heading" data-index="1">{{ section.settings.heading_2 }}</h1>
+          {% endif %}
+          {% if section.settings.heading_3 != blank %}
+            <h1 class="cthmhe-heading" data-index="2">{{ section.settings.heading_3 }}</h1>
+          {% endif %}
+        </div>
+
+        {% if section.settings.richtext != blank %}
+          <div class="cthmhe-richtext">
+            {{ section.settings.richtext }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.button_text != blank %}
+          <a href="{{ section.settings.button_link }}" class="cthmhe-button">
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="cthmhe-image-wrapper">
+        {% if section.settings.image != blank %}
+          <img 
+            src="{{ section.settings.image | img_url: '1400x' }}" 
+            alt="{{ section.settings.image.alt | escape }}"
+            class="cthmhe-image"
+            loading="lazy"
+          >
+        {% else %}
+          <div style="background: #ddd; padding: 200px 0; text-align: center; border-radius: 8px;">
+            <p style="color: #666;">Image placeholder - Upload an image in theme customizer</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    const headings = document.querySelectorAll('.cthmhe-heading');
+    if (headings.length <= 1) return;
+
+    let currentIndex = 0;
+    const rotationInterval = 5000; // 5 seconds
+    const transitionDuration = 1200; // 1.2 seconds for smooth transition
+
+    function rotateHeadings() {
+      const currentHeading = headings[currentIndex];
+      const nextIndex = (currentIndex + 1) % headings.length;
+      const nextHeading = headings[nextIndex];
+
+      // Start exit animation (scroll up and fade out)
+      currentHeading.classList.add('cthmhe-exit');
+      currentHeading.classList.remove('cthmhe-active');
+
+      // Reset next heading to bottom position (remove exit class first)
+      nextHeading.classList.remove('cthmhe-exit');
+      
+      // Immediately start showing next heading (scroll up from bottom)
+      setTimeout(() => {
+        nextHeading.classList.add('cthmhe-active');
+      }, 100);
+
+      // After transition completes, reset the exited heading back to bottom position
+      setTimeout(() => {
+        currentHeading.classList.remove('cthmhe-exit');
+      }, transitionDuration + 100);
+
+      currentIndex = nextIndex;
+    }
+
+    // Start the rotation
+    setInterval(rotateHeadings, rotationInterval);
+  })();
+</script>
+
+  
+<style>
+  .cthmhe-section {
+    background-color: {{ section.settings.background_color }};
+    padding: 0;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .cthmhe-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .cthmhe-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .cthmhe-content {
+    flex: 0 0 40%;
+    z-index: 2;
+  }
+
+  .cthmhe-heading-container {
+    position: relative;
+    min-height: 120px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .cthmhe-heading {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+    margin: 0;
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+  }
+
+  .cthmhe-heading.cthmhe-active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cthmhe-heading.cthmhe-exit {
+    opacity: 0;
+    transform: translateY(-100%);
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .cthmhe-richtext {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #ffffff;
+    margin-bottom: 30px;
+    opacity: 0.95;
+    max-width:80%;
+  }
+
+  .cthmhe-richtext p {
+    margin: 0 0 15px 0;
+  }
+
+  .cthmhe-richtext p:last-child {
+    margin-bottom: 0;
+  }
+
+  .cthmhe-button {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: #FFC103;
+    color:rgb(255, 255, 255);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .cthmhe-button:hover {
+    background-color:rgba(255, 192, 3, 0.86);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .cthmhe-image-wrapper {
+    flex: 0 0 60%;
+    position: relative;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+  }
+
+  .cthmhe-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Tablet Styles */
+  @media (max-width: 1024px) and (min-width: 769px) {
+    .cthmhe-section {
+      padding: 0;
+      min-height: 85vh;
+      max-height: 85vh;
+      height: 85vh;
+    }
+
+    .cthmhe-container {
+      padding: 0;
+    }
+
+    .cthmhe-wrapper {
+      flex-direction: column-reverse;
+      gap: 0;
+      position: relative;
+    }
+
+    .cthmhe-content {
+      flex: 1;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% - 80px);
+      max-width: 700px;
+      background-color: rgba(243, 243, 243, 0.5);
+      padding: 50px 40px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      z-index: 3;
+    }
+
+    .cthmhe-image-wrapper {
+      flex: 1;
+      width: 100%;
+      height: 100vh;
+      max-height: 100vh;
+    }
+
+    .cthmhe-heading-container {
+      min-height: 120px;
+      margin-bottom: 25px;
+    }
+
+    .cthmhe-heading {
+      font-size: 56px;
+      color: black;
+    }
+
+    .cthmhe-richtext {
+      font-size: 24px;
+      margin-bottom: 30px;
+      max-width: 100%;
+      color: black;
+    }
+
+    .cthmhe-button {
+      padding: 18px 50px;
+      font-size: 18px;
+      width: 100%;
+      text-align: center;
+      color: white;
+    }
+
+    .cthmhe-image {
+      min-height: 100vh;
+      object-fit: cover;
+    }
+  }
+
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .cthmhe-section {
+      padding: 0;
+      min-height: 85vh;
+      max-height: 85vh;
+      height: 85vh;
+    }
+
+    .cthmhe-container {
+      padding: 0;
+    }
+
+    .cthmhe-wrapper {
+      flex-direction: column-reverse;
+      gap: 0;
+      position: relative;
+    }
+
+    .cthmhe-content {
+      flex: 1;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% - 40px);
+      background-color: rgba(243, 243, 243, 0.5);
+      padding: 30px 25px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      z-index: 3;
+    }
+
+    .cthmhe-image-wrapper {
+      flex: 1;
+      width: 100%;
+      height: 100vh;
+      max-height: 100vh;
+    }
+
+    .cthmhe-heading-container {
+      min-height: 80px;
+      margin-bottom: 15px;
+    }
+
+    .cthmhe-heading {
+      font-size: 42px;
+      color: black;
+    }
+
+    .cthmhe-richtext {
+      font-size: 18px;
+      margin-bottom: 20px;
+      max-width: 100%;
+      color: black;
+    }
+
+    .cthmhe-button {
+      padding: 12px 30px;
+      font-size: 14px;
+      width: 100%;
+      text-align: center;
+      color: white;
+    }
+
+    .cthmhe-image {
+      min-height: 100vh;
+      object-fit: cover;
+    }
+  }
+
+  /* Smaller mobile devices */
+  @media (max-width: 480px) {
+    .cthmhe-heading {
+      font-size: 28px;
+    }
+
+    .cthmhe-content {
+      padding: 25px 20px;
+    }
+  }
+</style>
+
+  
+{% schema %}
+{
+  "name": "Custom Home Hero",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#2c5f7f"
+    },
+    {
+      "type": "header",
+      "content": "Rotating Headings"
+    },
+    {
+      "type": "text",
+      "id": "heading_1",
+      "label": "Heading 1",
+      "default": "Your #1 Source of"
+    },
+    {
+      "type": "text",
+      "id": "heading_2",
+      "label": "Heading 2",
+      "default": "Premium Quality"
+    },
+    {
+      "type": "text",
+      "id": "heading_3",
+      "label": "Heading 3",
+      "default": "Doctor-Approved"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "richtext",
+      "id": "richtext",
+      "label": "Description",
+      "default": "<p>Shop from over 500 doctor-approved dry eye and macula products.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "SHOP ALL"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Home Hero",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
